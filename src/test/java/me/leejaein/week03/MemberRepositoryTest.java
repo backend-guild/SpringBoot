@@ -1,5 +1,6 @@
 package me.leejaein.week03;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -10,7 +11,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
-//@Sql("/insert-members.sql")
+@Sql("/insert-members.sql")
 class MemberRepositoryTest {
     @Autowired
     MemberRepository memberRepository;
@@ -66,8 +67,9 @@ class MemberRepositoryTest {
     }
     */
 
-    @Test
+    /*
     // 추가 멤버 한꺼번에 추가
+    @Test
     void saveMembers() {
         // given
         List<Member> members = List.of(new Member(("B")), new Member("C"));
@@ -78,5 +80,29 @@ class MemberRepositoryTest {
 
         // then
         assertThat(memberRepository.findAll().size()).isEqualTo(2);
+    }
+    */
+
+    @Test
+    void deleteMemberById() {
+        // when
+        memberRepository.deleteById(2L);
+
+        // then
+        assertThat(memberRepository.findById(2L).isEmpty()).isTrue();
+    }
+
+    // 모든 데이터 삭제
+    void deleteAll() {
+        // when
+        memberRepository.deleteAll();
+
+        // then
+        assertThat(memberRepository.findAll().size()).isZero();
+    }
+
+    @AfterEach
+    public void cleanUp() {
+        memberRepository.deleteAll();
     }
 }
