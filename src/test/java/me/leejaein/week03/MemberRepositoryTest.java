@@ -92,6 +92,7 @@ class MemberRepositoryTest {
         assertThat(memberRepository.findById(2L).isEmpty()).isTrue();
     }
 
+    /*
     // 모든 데이터 삭제
     void deleteAll() {
         // when
@@ -104,5 +105,20 @@ class MemberRepositoryTest {
     @AfterEach
     public void cleanUp() {
         memberRepository.deleteAll();
+    }
+     */
+
+
+    /* 수정 메서드 */
+    @Test
+    void update() {
+        // given
+        Member member = memberRepository.findById(2L).get();
+
+        // when
+        member.changeName("BC");
+
+        // then
+        assertThat(memberRepository.findById(2L).get().getName()).isEqualTo("BC");
     }
 }
