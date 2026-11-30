@@ -1,4 +1,4 @@
-package me.leejaein.week01;
+package me.leejaein.week03;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;

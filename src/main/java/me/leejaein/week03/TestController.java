@@ -1,4 +1,4 @@
-package me.leejaein.week01;
+package me.leejaein.week03;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -1,4 +1,4 @@
-package me.leejaein.week01;
+package me.leejaein.week03;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
