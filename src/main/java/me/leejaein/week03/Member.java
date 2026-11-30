@@ -1,4 +1,4 @@
-package me.leejaein.week01;
+package me.leejaein.week03;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;
@@ -19,6 +19,10 @@ public class Member {
     private String name;    // DB 테이블의 'name' 컬럼과 매칭
 
     public Member(String name) {
+        this.name = name;
+    }
+
+    public void changeName(String name) {
         this.name = name;
     }
 }

@@ -1,4 +1,4 @@
-package me.leejaein.week01;
+package me.leejaein.week03;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

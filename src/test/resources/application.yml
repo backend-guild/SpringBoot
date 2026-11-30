@@ -1,0 +1,5 @@
+# 해당 파일은 src/main/resources 폴더 내부에 있는 sql 파일을 자동 실행하지 않게 하는 옵션
+spring:
+    sql:
+      init:
+        mode: never
