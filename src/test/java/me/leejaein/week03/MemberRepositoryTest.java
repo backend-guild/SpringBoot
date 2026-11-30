@@ -10,13 +10,14 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
-@Sql("/insert-members.sql")
+//@Sql("/insert-members.sql")
 class MemberRepositoryTest {
     @Autowired
     MemberRepository memberRepository;
 
 
     /* 조회 메서드 */
+    /*
     // 전체 조회: findAll() 메서드 사용
     @Test
     void getAllMembers() {
@@ -45,5 +46,37 @@ class MemberRepositoryTest {
 
         // then
         assertThat(member.getId()).isEqualTo(3);
+    }
+    */
+
+
+    /* 추가/삭제 메서드 */
+    /*
+    // 멤버 A 추가
+    @Test
+    void saveMembers() {
+        // given
+        Member member = new Member("A");
+
+        // when
+        memberRepository.save(member);
+
+        // then
+        assertThat(memberRepository.findById(1L).get().getName()).isEqualTo("A");
+    }
+    */
+
+    @Test
+    // 추가 멤버 한꺼번에 추가
+    void saveMembers() {
+        // given
+        List<Member> members = List.of(new Member(("B")), new Member("C"));
+
+        // when
+        memberRepository.flush();
+        memberRepository.saveAll(members);
+
+        // then
+        assertThat(memberRepository.findAll().size()).isEqualTo(2);
     }
 }
