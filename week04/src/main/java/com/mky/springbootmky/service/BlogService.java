@@ -2,7 +2,9 @@ package com.mky.springbootmky.service;
 
 import com.mky.springbootmky.domain.Article;
 import com.mky.springbootmky.dto.AddArticleRequest;
+import com.mky.springbootmky.dto.UpdateArticleRequest;
 import com.mky.springbootmky.repository.BlogRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -34,4 +36,16 @@ public class BlogService {
     public void delete(Long id) {
         blogRepository.deleteById(id);
     }
+
+    @Transactional // 트랜잭션 메서드
+    public Article update(long id, UpdateArticleRequest request) {
+        Article article = blogRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("not found: " + id));
+
+        article.update(request.getTitle(), request.getContent());
+
+        return article;
+    }
+
+
 }

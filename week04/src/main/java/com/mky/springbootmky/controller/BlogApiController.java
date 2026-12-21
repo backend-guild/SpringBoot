@@ -1,6 +1,7 @@
 package com.mky.springbootmky.controller;
 
 import com.mky.springbootmky.dto.ArticleResponse;
+import com.mky.springbootmky.dto.UpdateArticleRequest;
 import com.mky.springbootmky.service.BlogService;
 import com.mky.springbootmky.domain.Article;
 import com.mky.springbootmky.dto.AddArticleRequest;
@@ -54,5 +55,14 @@ public class BlogApiController {
 
         return ResponseEntity.ok()
                 .build();
+    }
+
+    @PutMapping("/api/articles/{id}")
+    public ResponseEntity<Article> updateArticle(@PathVariable Long id,
+                                                 @RequestBody UpdateArticleRequest request) {
+        Article updateArticle = blogService.update(id, request);
+
+        return ResponseEntity.ok()
+                .body(updateArticle);
     }
 }
