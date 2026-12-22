@@ -19,7 +19,13 @@ public class BlogService {
         return blogRepository.save(request.toEntity());
     }
 
+    // 블로그 글 조회 메서드
     public List<Article> findAll() {
         return blogRepository.findAll();
+    }
+
+    // 블로그 글 삭제 메서드
+    public void delete(long id) {
+        blogRepository.deleteById(id);
     }
 }
