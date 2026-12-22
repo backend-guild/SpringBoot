@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import me.kimnayun.springboot.domain.Article;
 import me.kimnayun.springboot.dto.AddArticleRequest;
 import me.kimnayun.springboot.dto.ArticleResponse;
+import me.kimnayun.springboot.dto.UpdateArticleRequest;
 import me.kimnayun.springboot.service.BlogService;
 import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
@@ -48,5 +49,13 @@ public class BlogApiController {
         blogService.delete(id);
 
         return ResponseEntity.ok().build();
+    }
+
+    @PutMapping("/api/articles/{id}")
+    public ResponseEntity<Article> updateArticle(@PathVariable long id,
+                                                 @RequestBody UpdateArticleRequest request) {
+        Article updateArticle = blogService.update(id, request);
+
+        return ResponseEntity.ok().body(updateArticle);
     }
 }
