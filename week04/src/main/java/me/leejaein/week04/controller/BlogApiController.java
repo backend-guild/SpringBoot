@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import me.leejaein.week04.domain.Article;
 import me.leejaein.week04.dto.AddArticleRequest;
 import me.leejaein.week04.dto.ArticleResponse;
+import me.leejaein.week04.dto.UpdateArticleRequest;
 import me.leejaein.week04.service.BlogService;
 import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
@@ -48,5 +49,15 @@ public class BlogApiController {
 
         return ResponseEntity.ok()
                 .build();
+    }
+
+
+    @PutMapping("/api/articles/{id}")
+    public ResponseEntity<Article> updateArticle(@PathVariable long id,
+                                                 @RequestBody UpdateArticleRequest request) {
+        Article updatedArticle = blogService.update(id, request);
+
+        return ResponseEntity.ok()
+                .body(updatedArticle);
     }
 }
