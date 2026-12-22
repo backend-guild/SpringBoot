@@ -79,7 +79,7 @@ class BlogApiControllerTest {
     public void findAllArticles() throws Exception {
 
         // given
-        final String url = "/api/aritcles";
+        final String url = "/api/articles";
         final String title = "title";
         final String content = "content";
 
