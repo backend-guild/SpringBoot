@@ -1,8 +1,10 @@
 package me.kimnayun.springboot.service;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import me.kimnayun.springboot.domain.Article;
 import me.kimnayun.springboot.dto.AddArticleRequest;
+import me.kimnayun.springboot.dto.UpdateArticleRequest;
 import me.kimnayun.springboot.repository.BlogRepository;
 import org.springframework.stereotype.Service;
 
@@ -31,5 +33,15 @@ public class BlogService {
     // 블로그 글 삭제 메서드
     public void delete(long id) {
         blogRepository.deleteById(id);
+    }
+
+    @Transactional
+    public Article update(long id, UpdateArticleRequest request) {
+        Article article = blogRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("not found: " + id));
+
+        article.update(request.getTitle(), request.getContent());
+
+        return article;
     }
 }
