@@ -5,6 +5,7 @@ import me.kimnayun.springboot.domain.Article;
 import me.kimnayun.springboot.dto.AddArticleRequest;
 import me.kimnayun.springboot.dto.ArticleResponse;
 import me.kimnayun.springboot.service.BlogService;
+import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -40,5 +41,12 @@ public class BlogApiController {
         Article article = blogService.findById(id);
 
         return ResponseEntity.ok().body(new ArticleResponse(article));
+    }
+
+    @GetMapping("/api/articles/{id}")
+    public ResponseEntity<Void> deleteArticle(@PathVariable long id) {
+        blogService.delete(id);
+
+        return ResponseEntity.ok().build();
     }
 }
