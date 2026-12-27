@@ -1,10 +1,10 @@
-package me.leejaein.week04.service;
+package me.leejaein.week05.service;
 
 import lombok.RequiredArgsConstructor;
-import me.leejaein.week04.domain.Article;
-import me.leejaein.week04.dto.AddArticleRequest;
-import me.leejaein.week04.dto.UpdateArticleRequest;
-import me.leejaein.week04.repository.BlogRepository;
+import me.leejaein.week05.domain.Article;
+import me.leejaein.week05.dto.AddArticleRequest;
+import me.leejaein.week05.dto.UpdateArticleRequest;
+import me.leejaein.week05.repository.BlogRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

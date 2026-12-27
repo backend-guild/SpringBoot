@@ -1,9 +1,9 @@
-package me.leejaein.week04.controller;
+package me.leejaein.week05.controller;
 
-import me.leejaein.week04.domain.Article;
-import me.leejaein.week04.dto.AddArticleRequest;
-import me.leejaein.week04.dto.UpdateArticleRequest;
-import me.leejaein.week04.repository.BlogRepository;
+import me.leejaein.week05.domain.Article;
+import me.leejaein.week05.dto.AddArticleRequest;
+import me.leejaein.week05.dto.UpdateArticleRequest;
+import me.leejaein.week05.repository.BlogRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

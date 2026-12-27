@@ -1,7 +1,7 @@
-package me.leejaein.week04.dto;
+package me.leejaein.week05.dto;
 
 import lombok.Getter;
-import me.leejaein.week04.domain.Article;
+import me.leejaein.week05.domain.Article;
 
 @Getter
 public class ArticleResponse {

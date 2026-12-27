@@ -1,4 +1,4 @@
-package me.leejaein.week04.dto;
+package me.leejaein.week05.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

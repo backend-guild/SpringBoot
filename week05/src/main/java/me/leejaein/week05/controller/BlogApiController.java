@@ -1,11 +1,11 @@
-package me.leejaein.week04.controller;
+package me.leejaein.week05.controller;
 
 import lombok.RequiredArgsConstructor;
-import me.leejaein.week04.domain.Article;
-import me.leejaein.week04.dto.AddArticleRequest;
-import me.leejaein.week04.dto.ArticleResponse;
-import me.leejaein.week04.dto.UpdateArticleRequest;
-import me.leejaein.week04.service.BlogService;
+import me.leejaein.week05.domain.Article;
+import me.leejaein.week05.dto.AddArticleRequest;
+import me.leejaein.week05.dto.ArticleResponse;
+import me.leejaein.week05.dto.UpdateArticleRequest;
+import me.leejaein.week05.service.BlogService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
