@@ -21,9 +21,15 @@ public class BlogService {
         return blogRepository.save(request.toEntity());
     }
 
-    // 블로그 글 조회 메서드
+    // 블로그 글 전체 조회 메서드
     public List<Article> findAll() {
         return blogRepository.findAll();
+    }
+
+    // 블로그 글 id별 조회 메서드
+    public Article findById(long id) {
+        return blogRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("글을 찾을 수 없습니다."));
     }
 
     // 블로그 글 삭제 메서드
