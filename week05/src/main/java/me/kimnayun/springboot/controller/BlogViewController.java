@@ -1,11 +1,14 @@
 package me.kimnayun.springboot.controller;
 
 import lombok.RequiredArgsConstructor;
+import me.kimnayun.springboot.domain.Article;
 import me.kimnayun.springboot.dto.ArticleListViewResponse;
+import me.kimnayun.springboot.dto.ArticleViewResponse;
 import me.kimnayun.springboot.service.BlogService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -22,5 +25,13 @@ public class BlogViewController {
         model.addAttribute("articles", articles);
 
         return "articleList";
+    }
+
+    @GetMapping("/articles/{id}")
+    public String getArticle(@PathVariable Long id, Model model) {
+        Article article = blogService.findById(id);
+        model.addAttribute("article", new ArticleViewResponse(article));
+
+        return "article";
     }
 }

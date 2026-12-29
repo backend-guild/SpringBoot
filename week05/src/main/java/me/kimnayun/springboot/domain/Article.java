@@ -33,7 +33,7 @@ public class Article {
     private LocalDateTime createdAt;
 
     @LastModifiedDate
-    @Column(name = "'updated_at")
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
     @Builder // 빌더 패턴으로 객체 생성

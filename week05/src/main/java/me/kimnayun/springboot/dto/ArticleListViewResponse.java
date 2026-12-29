@@ -1,7 +1,9 @@
 package me.kimnayun.springboot.dto;
 
+import lombok.Getter;
 import me.kimnayun.springboot.domain.Article;
 
+@Getter
 public class ArticleListViewResponse {
 
     private final Long id;
