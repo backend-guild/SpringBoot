@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import me.songeunyeol.week05.domain.Article;
 import me.songeunyeol.week05.dto.AddArticleRequest;
 import me.songeunyeol.week05.dto.UpdateArticleRequest;
+import me.songeunyeol.week05.exception.ArticleNotFoundException;
 import me.songeunyeol.week05.repository.BlogRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,7 +28,7 @@ public class BlogService {
 
     public Article findById(long id) {
         return blogRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("not found: " + id));
+                .orElseThrow(() -> new ArticleNotFoundException(id));
     }
 
     public void delete(long id) {
@@ -37,7 +38,7 @@ public class BlogService {
     @Transactional // 트랜잭션 메서드
     public Article update(long id, UpdateArticleRequest request) {
         Article article = blogRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("not found: " + id));
+                .orElseThrow(() -> new ArticleNotFoundException(id));
 
         article.update(request.getTitle(), request.getContent());
 

@@ -1,5 +1,6 @@
 package me.songeunyeol.week05.dto;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -10,6 +11,7 @@ import me.songeunyeol.week05.domain.Article;
 @Getter
 public class AddArticleRequest {
 
+    @NotBlank(message = "제목은 필수입니다.")
     private String title;
     private String content;
 
