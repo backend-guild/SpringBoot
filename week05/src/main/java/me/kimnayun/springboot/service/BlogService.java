@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import me.kimnayun.springboot.domain.Article;
 import me.kimnayun.springboot.dto.AddArticleRequest;
 import me.kimnayun.springboot.dto.UpdateArticleRequest;
+import me.kimnayun.springboot.global.exception.ArticleErrorCode;
+import me.kimnayun.springboot.global.exception.GeneralException;
 import me.kimnayun.springboot.repository.BlogRepository;
 import org.springframework.stereotype.Service;
 
@@ -27,18 +29,18 @@ public class BlogService {
 
     public Article findById(long id) {
         return blogRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("not found: " + id));
+                .orElseThrow(() -> new GeneralException(ArticleErrorCode.ARTICLE_NOT_FOUND));
     }
 
     // 블로그 글 삭제 메서드
     public void delete(long id) {
-        blogRepository.deleteById(id);
+        Article article = findById(id);
+        blogRepository.delete(article);
     }
 
     @Transactional
     public Article update(long id, UpdateArticleRequest request) {
-        Article article = blogRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("not found: " + id));
+        Article article = findById(id);
 
         article.update(request.getTitle(), request.getContent());
 
